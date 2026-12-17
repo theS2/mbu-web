@@ -74,6 +74,18 @@
     </div>
     <div id="enter-fullscreen" class="hidden"></div>
     <div id="pointercontainer" tabindex="0"></div>
+    <script>
+        (function() {
+            const prefix = "mbu_";
+            const origGet = localStorage.getItem.bind(localStorage);
+            const origSet = localStorage.setItem.bind(localStorage);
+            const origRemove = localStorage.removeItem.bind(localStorage);
+            localStorage.getItem = (k) => origGet(prefix + k);
+            localStorage.setItem = (k, v) => origSet(prefix + k, v);
+            localStorage.removeItem = (k) => origRemove(prefix + k);
+        })();
+    </script>
+
     <script type="text/javascript" src="marblegame.js"></script>
 </body>
 
